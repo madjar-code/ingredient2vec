@@ -25,7 +25,7 @@ class GloveModel(nn.Module):
         super().__init__()
         self.W = embedding_from_array(params.W, dtype)
         self.W_ctx = embedding_from_array(params.W_ctx, dtype)
-    
+
         # A bias is an embedding of size 1: one trainable number per ingredient
         self.b = embedding_from_array(params.b.reshape(-1, 1), dtype)
         self.b_ctx = embedding_from_array(params.b_ctx.reshape(-1, 1), dtype)
@@ -127,7 +127,7 @@ def train(
                 rows[batch],
                 cols[batch],
                 log_x[batch],
-                f[batch]
+                f[batch],
             )
             optimizer.zero_grad()
             loss.backward()

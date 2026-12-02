@@ -89,7 +89,10 @@ def test_gradients_match_numerical_derivatives(toy_recipes, toy_vocab):
 
 def test_zero_vectors_get_zero_gradients():
     params = GloveParams(
-        W=np.zeros((2, 3)), W_ctx=np.zeros((2, 3)), b=np.zeros(2), b_ctx=np.zeros(2)
+        W=np.zeros((2, 3)),
+        W_ctx=np.zeros((2, 3)),
+        b=np.zeros(2),
+        b_ctx=np.zeros(2),
     )
     _, grads = pair_loss_and_gradients(params, 0, 1, 2.0, X_MAX, ALPHA)
     assert np.all(grads.w == 0)

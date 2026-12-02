@@ -4,6 +4,7 @@ import numpy as np
 
 from ingredient2vec.cooccurrence import nonzero_pairs
 
+
 @dataclass
 class GloveParams:
     W: np.ndarray
@@ -30,7 +31,7 @@ def weight(x: float, x_max: float, alpha: float) -> float:
 def pair_error(params: GloveParams, i: int, j: int, x: float) -> float:
     """e_ij = w_i * w~_j + b_i + b~_j - log x"""
     prediction = np.dot(params.W[i], params.W_ctx[j]) + params.b[i] + params.b_ctx[j]
-    return float (prediction - np.log(x))
+    return float(prediction - np.log(x))
 
 
 @dataclass

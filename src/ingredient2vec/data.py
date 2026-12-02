@@ -1,6 +1,6 @@
 import hashlib
-import zipfile
 import urllib.request
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -36,7 +36,7 @@ def download_dataset(raw_dir: Path) -> None:
     if checksum != DATA_MD5:
         raise ValueError(
             f"Checksum mismatch for {archive}: expected {DATA_MD5}, got {checksum}. "
-            "Delete the file and run the download again."
+            "Delete the file and run the download again.",
         )
 
     with zipfile.ZipFile(archive) as zf:

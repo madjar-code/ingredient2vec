@@ -45,7 +45,7 @@ class IngredientEmbeddings:
         self,
         scores: np.ndarray,
         exclude: set[int],
-        k: int
+        k: int,
     ) -> list[tuple[str, float]]:
         """The k best-scoring ingredients, skipping the excluded rows."""
         order = np.argsort(-scores)
@@ -66,7 +66,12 @@ class IngredientEmbeddings:
         cosines = self.unit_vectors @ self.unit_vectors[i]
         return self.top_k(cosines, exclude={i}, k=k)
 
-    def pairings(self, name: str, k: int = 10, with_popularity: bool = True) -> list[tuple[str, float]]:
+    def pairings(
+        self,
+        name: str,
+        k: int = 10,
+        with_popularity: bool = True,
+    ) -> list[tuple[str, float]]:
         """
         What goes with the ingredient: w_x . w~_j + b~_j.
 
@@ -79,7 +84,10 @@ class IngredientEmbeddings:
         return self.top_k(scores, exclude={x}, k=k)
 
     def complete(
-        self, names: list[str], k: int = 10, with_popularity: bool = True
+        self,
+        names: list[str],
+        k: int = 10,
+        with_popularity: bool = True,
     ) -> list[tuple[str, float]]:
         """
         Missing ingredients: score(j) = sum over i in S of (w_i . w~_j + b~_j).
@@ -108,7 +116,11 @@ class IngredientEmbeddings:
         return total / len(names)
 
 
-def save_model(params: GloveParams, vocab: list[str], model_dir: Path) -> None:
+def save_model(
+    params: GloveParams,
+    vocab: list[str],
+    model_dir: Path,
+) -> None:
     model_dir.mkdir(parents=True, exist_ok=True)
     np.savez(
         model_dir / "params.npz",

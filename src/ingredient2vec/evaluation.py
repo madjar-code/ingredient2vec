@@ -8,7 +8,6 @@ from sklearn.metrics import balanced_accuracy_score
 
 from ingredient2vec.data import Recipe
 from ingredient2vec.embeddings import IngredientEmbeddings
-from ingredient2vec.glove_numpy import GloveParams
 
 
 def same_category_share(
@@ -96,7 +95,9 @@ def popularity_ranking(known: list[str], vocab: list[str]) -> list[str]:
 
 
 def glove_ranking(
-    known: list[str], model: IngredientEmbeddings, with_popularity: bool
+    known: list[str],
+    model: IngredientEmbeddings,
+    with_popularity: bool,
 ) -> list[str]:
     """Every ingredient outside the recipe, ordered by the completion score."""
     vocab_size = len(model.vocab)  # ask for every candidate, not only the top ten
@@ -150,7 +151,10 @@ def evaluate(
     train_features = recipe_vectors(model, train_recipes)
     eval_features = recipe_vectors(model, eval_recipes)
     report["cuisine_accuracy"] = cuisine_accuracy(
-        train_features, train_recipes, eval_features, eval_recipes
+        train_features,
+        train_recipes,
+        eval_features,
+        eval_recipes,
     )
 
     ranking = partial(glove_ranking, model=model, with_popularity=with_popularity)

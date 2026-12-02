@@ -41,7 +41,10 @@ def clean_recipes(recipes: list[Recipe]) -> tuple[list[Recipe], dict[str, int]]:
 
 
 def split_recipes(
-    recipes: list[Recipe], val_fraction: float = 0.1, test_fraction: float = 0.1, seed: int = 0
+    recipes: list[Recipe],
+    val_fraction: float = 0.1,
+    test_fraction: float = 0.1,
+    seed: int = 0,
 ) -> tuple[list[Recipe], list[Recipe], list[Recipe]]:
     """Split recipes into train/val/test, keeping region proportions in every part."""
     regions = [recipe.region for recipe in recipes]
@@ -119,7 +122,7 @@ def load_recipes(path: Path) -> list[Recipe]:
             record["source"],
             record["cuisine"],
             record["region"],
-            ingredients
+            ingredients,
         )
         recipes.append(recipe)
     return recipes
@@ -141,7 +144,7 @@ def prepare_data(
     raw_dir: Path,
     out_dir: Path,
     min_count: int = 5,
-    seed: int = 0
+    seed: int = 0,
 ) -> dict[str, int]:
     """The whole data step: read -> clean -> split -> vocabulary -> restrict -> save."""
     out_dir.mkdir(parents=True, exist_ok=True)

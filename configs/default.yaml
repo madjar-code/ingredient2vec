@@ -1,0 +1,12 @@
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  min_count: 5
+  seed: 0
+train:
+  dim: 25
+  weighting: count
+  x_max: 100.0
+  epochs: 200
+  seed: 0
+runs_dir: runs

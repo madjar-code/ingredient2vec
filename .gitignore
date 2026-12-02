@@ -17,3 +17,6 @@ data/
 
 # Trained models: produced by training, never committed
 models/
+
+# Run folders: produced by the train command, never committed
+runs/

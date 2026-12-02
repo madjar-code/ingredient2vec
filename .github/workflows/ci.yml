@@ -27,7 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      # The archive never changes (chapter 2), so its MD5 is a safe cache key
+      # The dataset archive never changes, so its MD5 is a safe cache key
       - uses: actions/cache@v4
         with:
           path: data/raw

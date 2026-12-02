@@ -20,7 +20,7 @@ def write_config(tmp_path: Path, section: str, changes: dict[str, object]) -> Pa
     return path
 
 
-def test_default_config_has_the_settings_of_chapter_9():
+def test_default_config_has_the_chosen_settings():
     config = load_config(DEFAULT_CONFIG)
     assert config.train.dim == 25
     assert config.train.weighting == "count"

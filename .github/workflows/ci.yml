@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    name: ruff and fast tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run pytest
+
+  quality:
+    name: quality gate
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # The archive never changes (chapter 2), so its MD5 is a safe cache key
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: flavor-network-2cbca1517ebe2e3d52f73dfef5f22f3c
+      - run: uv sync --locked
+      - run: uv run ingredient2vec prepare
+      - run: uv run pytest -m slow -v

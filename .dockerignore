@@ -1,0 +1,10 @@
+# Only the code goes into the build context; the model comes from runs/ separately
+.venv
+.git
+data
+runs
+models
+notebooks
+**/__pycache__
+.pytest_cache
+.ruff_cache

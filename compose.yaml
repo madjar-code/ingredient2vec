@@ -1,0 +1,26 @@
+# MODEL_RUN=<folder in runs/> docker compose up --build
+name: ingredient2vec
+
+services:
+  api:
+    build:
+      context: .
+      target: api
+      additional_contexts:
+        model: runs/${MODEL_RUN:?set MODEL_RUN to the name of a folder in runs/}
+      args:
+        MODEL_RUN: ${MODEL_RUN}
+    ports:
+      - "8000:8000"
+
+  demo:
+    build:
+      context: .
+      target: demo
+    environment:
+      I2V_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
